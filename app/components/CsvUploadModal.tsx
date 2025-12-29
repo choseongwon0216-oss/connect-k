@@ -102,7 +102,7 @@ export default function CsvUploadModal({
             setIsUploading(false);
           }
         },
-        error: (error) => {
+        error: (error: any) => {
           setError(`CSV 파싱 오류: ${error.message}`);
           setIsUploading(false);
         },
