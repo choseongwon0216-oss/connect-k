@@ -4,7 +4,7 @@ import "./globals.css";
 
 const notoSans = Noto_Sans_KR({
   variable: "--font-noto-sans-kr",
-  subsets: ["latin", "korean"],
+  subsets: ["latin"], // <-- "latin"만 남기세요
   weight: ["300", "400", "500", "700"],
 });
 
