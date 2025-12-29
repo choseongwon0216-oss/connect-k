@@ -125,7 +125,7 @@ export default function CsvUploadModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-        <div className="p-6">
+        <div className="px-4 sm:px-6 py-4 sm:py-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-2xl font-bold text-gray-900">
               CSV 파일 업로드
@@ -159,7 +159,7 @@ export default function CsvUploadModal({
               type="file"
               accept=".csv"
               onChange={handleFileChange}
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-accent-soft file:text-primary hover:file:bg-accent/20 transition-colors"
             />
             <p className="mt-2 text-xs text-gray-500">
               CSV 파일 형식: name, company, position, email, phone,
@@ -213,7 +213,7 @@ export default function CsvUploadModal({
               type="button"
               onClick={handleClose}
               disabled={isUploading}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+              className="px-4 min-h-[44px] text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors"
             >
               취소
             </button>
@@ -221,7 +221,7 @@ export default function CsvUploadModal({
               type="button"
               onClick={handleUpload}
               disabled={!file || isUploading}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 min-h-[44px] text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-soft disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
             >
               {isUploading ? '업로드 중...' : '업로드'}
             </button>

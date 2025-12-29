@@ -4,9 +4,17 @@ interface ContactCardProps {
   contact: Contact;
   dDay?: number | null;
   isOverdue?: boolean;
+  onComplete?: (contactId: string) => void;
+  onDelete?: (contactId: string) => void;
 }
 
-export default function ContactCard({ contact, dDay, isOverdue }: ContactCardProps) {
+export default function ContactCard({
+  contact,
+  dDay,
+  isOverdue,
+  onComplete,
+  onDelete,
+}: ContactCardProps) {
   const renderBirthday = () => {
     if (!contact.birthday) return null;
 
@@ -33,42 +41,46 @@ export default function ContactCard({ contact, dDay, isOverdue }: ContactCardPro
     window.open(kakaoUrl, '_blank');
   };
 
+  const handleComplete = async () => {
+    if (onComplete) {
+      onComplete(contact.id);
+    }
+  };
+
+  const handleDelete = () => {
+    if (onDelete) {
+      onDelete(contact.id);
+    }
+  };
+
   const renderDDay = () => {
     if (dDay === null || dDay === undefined) return null;
 
     if (isOverdue) {
       return (
-        <div className="flex items-center">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-            D+{Math.abs(dDay)} (연락 지연)
-          </span>
-        </div>
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-red-500 text-white">
+          D+{Math.abs(dDay)}
+        </span>
       );
     } else if (dDay === 0) {
       return (
-        <div className="flex items-center">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-            D-Day (오늘)
-          </span>
-        </div>
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-orange-500 text-white">
+          D-Day
+        </span>
       );
     } else {
       return (
-        <div className="flex items-center">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-            D-{dDay}
-          </span>
-        </div>
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-500 text-white">
+          D-{dDay}
+        </span>
       );
     }
   };
 
   return (
     <div
-      className={`rounded-lg shadow-md p-6 border hover:shadow-lg transition-shadow ${
-        isOverdue
-          ? 'bg-red-50 border-red-300'
-          : 'bg-white border-gray-200'
+      className={`rounded-xl shadow-md p-6 border hover:shadow-lg transition-shadow bg-white border-gray-200 ${
+        isOverdue ? 'border-l-4 border-l-red-500' : ''
       }`}
     >
       <div className="flex items-start justify-between mb-4">
@@ -77,18 +89,39 @@ export default function ContactCard({ contact, dDay, isOverdue }: ContactCardPro
             <h3 className="text-xl font-semibold text-gray-900">
               {contact.name}
             </h3>
-            {renderDDay()}
           </div>
           <p className="text-sm text-gray-600">
             {contact.company} · {contact.position}
           </p>
         </div>
-        <div className="flex gap-1 ml-2">
+        <div className="flex items-start gap-2">
+          {renderDDay()}
+          <div className="flex gap-1">
+            <button
+            type="button"
+            onClick={handleComplete}
+            className="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+            title="연락 완료"
+          >
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </button>
           {contact.phone && (
             <button
               type="button"
               onClick={handleCall}
-              className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
               title="전화하기"
             >
               <svg
@@ -109,7 +142,7 @@ export default function ContactCard({ contact, dDay, isOverdue }: ContactCardPro
           <button
             type="button"
             onClick={handleKakaoShare}
-            className="p-2 text-gray-600 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
+            className="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
             title="카톡 공유하기"
           >
             <svg
@@ -120,6 +153,27 @@ export default function ContactCard({ contact, dDay, isOverdue }: ContactCardPro
               <path d="M12 3c5.799 0 10.5 3.664 10.5 8.185 0 4.52-4.701 8.184-10.5 8.184a13.5 13.5 0 01-1.78-.123l-4.29.89.892-4.344c-1.14-1.174-1.822-2.607-1.822-4.107C5.5 6.664 10.201 3 12 3z" />
             </svg>
           </button>
+          <button
+            type="button"
+            onClick={handleDelete}
+            className="inline-flex h-11 w-11 items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            title="삭제"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+          </button>
+          </div>
         </div>
       </div>
       <div className="space-y-2 text-sm">

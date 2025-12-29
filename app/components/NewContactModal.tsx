@@ -60,7 +60,7 @@ export default function NewContactModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="bg-white rounded-xl shadow-xl w-full max-w-lg">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-gray-900">
             새 인물 등록
           </h2>
@@ -73,7 +73,7 @@ export default function NewContactModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="px-6 py-4 space-y-4">
+        <form onSubmit={handleSubmit} className="px-4 sm:px-6 py-4 space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               이름 <span className="text-red-500">*</span>
@@ -82,7 +82,7 @@ export default function NewContactModal({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+              className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
               placeholder="예: 김철수"
               required
             />
@@ -97,7 +97,7 @@ export default function NewContactModal({
                 type="text"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
                 placeholder="예: 테크스타트업"
               />
             </div>
@@ -109,7 +109,7 @@ export default function NewContactModal({
                 type="text"
                 value={position}
                 onChange={(e) => setPosition(e.target.value)}
-                className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
                 placeholder="예: CEO"
               />
             </div>
@@ -124,7 +124,7 @@ export default function NewContactModal({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
                 placeholder="예: name@example.com"
               />
             </div>
@@ -136,7 +136,7 @@ export default function NewContactModal({
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
                 placeholder="예: 010-1234-5678"
               />
             </div>
@@ -158,7 +158,7 @@ export default function NewContactModal({
                       : Number(e.target.value),
                   )
                 }
-                className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
               />
             </div>
             <div>
@@ -170,14 +170,14 @@ export default function NewContactModal({
                   type="date"
                   value={birthday}
                   onChange={(e) => setBirthday(e.target.value)}
-                  className="flex-1 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                  className="flex-1 rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
                 />
                 <select
                   value={birthdayType}
                   onChange={(e) =>
                     setBirthdayType(e.target.value as BirthdayType)
                   }
-                  className="w-28 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+                  className="w-28 rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm transition-colors"
                 >
                   <option value="solar">양력</option>
                   <option value="lunar">음력</option>
@@ -194,7 +194,7 @@ export default function NewContactModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
-              className="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm resize-none"
+              className="w-full rounded-lg border border-slate-200 focus:border-accent focus:ring-2 focus:ring-accent/40 text-sm resize-none transition-colors"
               placeholder="기억해두고 싶은 내용을 적어두세요."
             />
           </div>
@@ -203,13 +203,13 @@ export default function NewContactModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-700 hover:bg-gray-50"
+              className="px-4 min-h-[44px] rounded-lg border border-slate-300 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
             >
               취소
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium text-white hover:bg-blue-700"
+              className="px-4 min-h-[44px] rounded-lg bg-primary text-sm font-medium text-white hover:bg-primary-soft transition-colors shadow-sm"
             >
               저장
             </button>
