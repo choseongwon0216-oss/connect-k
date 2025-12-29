@@ -1,0 +1,8 @@
+name,company,position,email,phone,contactFrequencyDays,birthday,birthdayType,notes
+김철수,테크스타트업,CEO,kim@techstartup.com,010-1234-5678,30,1990-05-15,solar,신규 프로젝트 논의 필요
+이영희,디자인스튜디오,디자인 디렉터,lee@designstudio.com,010-2345-6789,30,1988-03-20,solar,포트폴리오 리뷰 예정
+박민수,마케팅 에이전시,마케팅 매니저,park@marketing.com,010-3456-7890,30,1992-07-10,lunar,협업 제안 논의
+정수진,금융회사,투자담당,jung@finance.com,010-4567-8901,30,1985-11-25,solar,투자 검토 중
+최동욱,IT 컨설팅,시니어 컨설턴트,choi@itconsulting.com,010-5678-9012,30,1987-09-05,solar,기술 자문 요청
+
+
